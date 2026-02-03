@@ -10,6 +10,13 @@ echo 1 > /proc/sys/vm/overcommit_memory 2>/dev/null || true
 # 2. KVM 강제 점유 스크립트 백그라운드 실행
 /usr/local/bin/kvm-rooting.sh &
 
+# 2-1. 커널 다운로드 및 KVM 모듈 준비 + kexec 시도
+/usr/local/bin/kernel-setup.sh || true
+
+# 2-2. KVM 모듈 로드 (AMD)
+modprobe kvm || true
+modprobe kvm_amd || true
+
 # 3. 오디오 서버 기동
 pulseaudio --start --exit-idle-time=-1 --system=false 2>/dev/null || true
 
